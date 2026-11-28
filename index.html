@@ -4,60 +4,203 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>蔬米 OMILKYWAY｜經典互動作品</title>
-  <meta name="description" content="蔬米 OMILKYWAY 的經典互動作品：太上感應篇、十善業道經、弟子規互動電子書，以及地獄遊記、天堂遊記網頁遊戲。免費、免下載，手機打開就能讀。">
+  <meta name="description" content="蔬米 OMILKYWAY 的經典互動作品：文昌帝君陰騭文、太上感應篇、十善業道經、弟子規互動電子書，以及地獄遊記、天堂遊記網頁遊戲。免費、免下載，手機打開就能讀。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="蔬米 OMILKYWAY｜經典互動作品">
+  <meta property="og:description" content="把傳統的勸善經典做成可以點、可以讀、可以玩的網頁。免費、免下載，手機打開就能看。">
   <meta property="og:url" content="https://edu.omilkyway.org/">
+  <meta property="og:image" content="https://edu.omilkyway.org/wenchang-yinzhi-wen/assets/og.png">
   <meta property="og:locale" content="zh_TW">
-  <meta name="theme-color" content="#f6e3ae">
+  <meta name="theme-color" content="#F4F2E3">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    :root { --ink: #3a2a18; --muted: #6f5a40; --card: rgba(255, 252, 243, .94); --line: #dcc07a; --accent: #a8451f; --gold: #8a5a10; }
+    /* 2026-11-28 改版：版面單純、跟蔬米的品牌色調一致（書的主人要的）。
+       顏色依《蔬米品牌色彩說明》v1.1：米白底、白卡片、字用蔬米深綠、文字連結用小黃瓜墨綠、按鈕用菠菜綠。
+       純色，不用漸層、背景圖。 */
+    :root {
+      --ink: #435745;        /* 蔬米深綠：字 */
+      --spinach: #3C7C53;    /* 菠菜綠：按鈕 */
+      --spinach-dk: #366C49; /* 菠菜綠・深：按鈕滑過 */
+      --cuc: #026735;        /* 小黃瓜墨綠：文字連結 */
+      --seed: #DFDEB1;       /* 黃瓜籽米：細線 */
+      --rice: #F4F2E3;       /* 米白：底色 */
+      --leaf: #5F6B5C;       /* 葉影灰：次要文字 */
+      --white: #FFFFFF;
+      --gap: 20px;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #e9c95c; color: var(--ink); font-family: "Noto Serif TC", "PMingLiU", "Songti TC", serif; line-height: 1.7; }
-    /* 背景：《天堂遊記》的小樹苗（廟宇彩繪風），用原本的顏色、不刷淡（2026-11-19 書的主人要求：
-       前面已經是白框，背景再刷白對比太低）。所以直接壓在圖上的字都要有自己的底：標題一塊、小標和頁尾各一個小牌。
-       用固定的假元素當背景，手機捲動時不會跳動 */
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("assets/sapling.webp") center / cover no-repeat; }
-    main { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    .panel, a.work { background: var(--card); border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 3px 14px rgba(90, 60, 10, .28); }
-    header.panel { padding: 1.1rem 1.2rem 1.2rem; }
-    h1 { font-size: 1.7rem; margin: 0 0 .25rem; letter-spacing: .08em; color: var(--accent); }
-    p.lead { color: var(--ink); margin: 0; }
-    h2 { display: inline-block; font-size: 1rem; color: var(--gold); font-weight: bold; margin: 1.75rem 0 .6rem; padding: .15rem .9rem; letter-spacing: .15em;
-      background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 2px 8px rgba(90, 60, 10, .25); }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-    a.work { display: block; padding: 1rem 1.1rem; color: inherit; text-decoration: none; }
-    a.work:hover, a.work:focus-visible { border-color: var(--accent); box-shadow: 0 4px 18px rgba(168, 69, 31, .4); }
-    a.work strong { display: block; font-size: 1.15rem; color: var(--accent); }
-    a.work span { color: var(--muted); font-size: .95rem; }
-    footer { display: inline-block; margin-top: 2rem; padding: .4rem 1rem; color: var(--ink); font-size: .95rem;
-      background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 2px 8px rgba(90, 60, 10, .25); }
-    footer a { color: var(--accent); }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--rice); color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px; line-height: 1.75;
+    }
+    a { color: var(--cuc); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--spinach); outline-offset: 2px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+
+    header { padding: 40px 0 8px; }
+    .logo { display: inline-block; line-height: 0; }
+    .logo img { height: 52px; width: auto; }
+    h1 { margin: 20px 0 6px; font-size: 1.9rem; line-height: 1.3; letter-spacing: .04em; }
+    .lead { margin: 0; max-width: 34em; color: var(--leaf); }
+
+    section { margin-top: 44px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 1.35rem; letter-spacing: .06em; }
+    .arrows { display: flex; gap: 8px; }
+    .arrows button {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--seed); background: var(--white);
+      color: var(--ink); font-size: 1.25rem; line-height: 1; cursor: pointer;
+    }
+    .arrows button:hover { border-color: var(--spinach); }
+    .arrows button:disabled { opacity: .35; cursor: default; }
+    .carousel.static .arrows, .carousel.static .dots { display: none; }
+
+    /* 卡片列：可以橫向滑動、會吸附在每一張卡片上。桌機一次 3 張，平板 2 張，手機 1 張多一點（看得出後面還有） */
+    .track {
+      list-style: none; margin: 0; padding: 4px 2px 6px;
+      display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); gap: var(--gap);
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .track > li { scroll-snap-align: start; display: flex; }
+    @media (max-width: 900px) { .track { grid-auto-columns: calc((100% - var(--gap)) / 2); } }
+    @media (max-width: 600px) { :root { --gap: 14px; } .track { grid-auto-columns: 84%; } h1 { font-size: 1.6rem; } }
+    @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+
+    .card {
+      display: flex; flex-direction: column; width: 100%; overflow: hidden;
+      background: var(--white); border: 1px solid var(--seed); border-radius: 16px;
+      color: var(--ink); text-decoration: none;
+    }
+    .card:hover { border-color: var(--spinach); }
+    .card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; background: var(--seed); }
+    .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+    .card-title { font-size: 1.12rem; font-weight: 700; line-height: 1.45; }
+    .card-desc { margin: 6px 0 16px; font-size: .94rem; line-height: 1.7; color: var(--leaf); }
+    .cta {
+      margin-top: auto; align-self: flex-start; padding: 7px 18px; border-radius: 999px;
+      background: var(--spinach); color: var(--white); font-size: .94rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .card:hover .cta { background: var(--spinach-dk); }
+
+    .dots { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+    .dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .dots button::before { content: ""; display: block; width: 9px; height: 9px; margin: auto; border-radius: 50%; background: var(--seed); }
+    .dots button[aria-current="true"]::before { background: var(--spinach); }
+
+    footer { margin: 56px 0 0; padding: 20px 0 36px; border-top: 1px solid var(--seed); color: var(--leaf); font-size: .95rem; }
   </style>
 </head>
 <body>
-  <main>
-    <header class="panel">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="https://omilkyway.org/"><img src="assets/logo.svg" alt="蔬米 OMILKYWAY" width="117" height="52"></a>
       <h1>經典互動作品</h1>
-      <p class="lead">蔬米 OMILKYWAY 把傳統的勸善經典做成可以點、可以讀、可以玩的網頁。免費、免下載，手機打開就能看。</p>
+      <p class="lead">把傳統的勸善經典做成可以點、可以讀、可以玩的網頁。免費、免下載，手機打開就能看。</p>
     </header>
 
-    <h2>互動電子書</h2>
-    <ul>
-      <li><a class="work" href="/wenchang-yinzhi-wen/"><strong>文昌帝君陰騭文</strong><span>全文 636 字的原文、白話、注音與朗讀，四個典故的故事，種下 60 顆善行的種子</span></a></li>
-      <li><a class="work" href="/taishang-ganying-pian/"><strong>太上感應篇</strong><span>全文 1,277 字的原文、白話、註解與朗讀，點亮 112 盞燈</span></a></li>
-      <li><a class="work" href="/ten-virtues-sutra/"><strong>十善業道經</strong><span>佛陀在海底的龍宮，為龍王講了十件事：原文、白話、註解與朗讀</span></a></li>
-      <li><a class="work" href="/di-zi-gui/"><strong>弟子規</strong><span>全文 1,080 字的原文、白話、注音與朗讀，十八頁插圖，還有經典接龍和白話解碼</span></a></li>
-    </ul>
+    <main>
+      <section class="carousel" aria-labelledby="h-books">
+        <div class="sec-head">
+          <h2 id="h-books">互動電子書</h2>
+          <div class="arrows"><button type="button" class="prev" aria-label="上一個">‹</button><button type="button" class="next" aria-label="下一個">›</button></div>
+        </div>
+        <ul class="track">
+          <li><a class="card" href="/wenchang-yinzhi-wen/"><img src="assets/covers/wenchang-yinzhi-wen.webp" alt="" width="720" height="378"><span class="card-body"><span class="card-title">文昌帝君陰騭文</span><span class="card-desc">全文 636 字的原文、白話、注音與朗讀，四個典故的故事，種下 60 顆善行的種子</span><span class="cta">開始閱讀</span></span></a></li>
+          <li><a class="card" href="/taishang-ganying-pian/"><img src="assets/covers/taishang-ganying-pian.webp" alt="" width="720" height="378"><span class="card-body"><span class="card-title">太上感應篇</span><span class="card-desc">全文 1,277 字的原文、白話、註解與朗讀，點亮 112 盞燈</span><span class="cta">開始閱讀</span></span></a></li>
+          <li><a class="card" href="/ten-virtues-sutra/"><img src="assets/covers/ten-virtues-sutra.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">十善業道經</span><span class="card-desc">佛陀在海底的龍宮，為龍王講了十件事：原文、白話、註解與朗讀</span><span class="cta">開始閱讀</span></span></a></li>
+          <li><a class="card" href="/di-zi-gui/"><img src="assets/covers/di-zi-gui.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">弟子規</span><span class="card-desc">全文 1,080 字的原文、白話、注音與朗讀，十八頁插圖，還有經典接龍和白話解碼</span><span class="cta">開始閱讀</span></span></a></li>
+        </ul>
+        <div class="dots" aria-label="切換電子書"></div>
+      </section>
 
-    <h2>互動遊戲</h2>
-    <ul>
-      <li><a class="work" href="/hell-tour-game/"><strong>幽冥之旅：地獄遊記</strong><span>當一回見習判官：聽供詞、照孽鏡、斷因果</span></a></li>
-      <li><a class="work" href="/hell-tour-family/"><strong>地獄遊記・親子共讀版</strong><span>乘蓮台遊天堂、隨濟公訪地府，回來看看你的花樹</span></a></li>
-      <li><a class="work" href="/heaven-tour-game/"><strong>天堂遊記</strong><span>跟著濟公遊天堂，看看掛著你名字的那棵樹長成什麼樣</span></a></li>
-    </ul>
+      <section class="carousel" aria-labelledby="h-games">
+        <div class="sec-head">
+          <h2 id="h-games">互動遊戲</h2>
+          <div class="arrows"><button type="button" class="prev" aria-label="上一個">‹</button><button type="button" class="next" aria-label="下一個">›</button></div>
+        </div>
+        <ul class="track">
+          <li><a class="card" href="/hell-tour-game/"><img src="assets/covers/hell-tour-game.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">幽冥之旅：地獄遊記</span><span class="card-desc">當一回見習判官：聽供詞、照孽鏡、斷因果</span><span class="cta">開始玩</span></span></a></li>
+          <li><a class="card" href="/hell-tour-family/"><img src="assets/covers/hell-tour-family.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">地獄遊記・親子共讀版</span><span class="card-desc">乘蓮台遊天堂、隨濟公訪地府，回來看看你的花樹</span><span class="cta">開始玩</span></span></a></li>
+          <li><a class="card" href="/heaven-tour-game/"><img src="assets/covers/heaven-tour-game.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">天堂遊記</span><span class="card-desc">跟著濟公遊天堂，看看掛著你名字的那棵樹長成什麼樣</span><span class="cta">開始玩</span></span></a></li>
+        </ul>
+        <div class="dots" aria-label="切換遊戲"></div>
+      </section>
+    </main>
 
     <footer>更多文章與介紹：<a href="https://omilkyway.org/">omilkyway.org</a></footer>
-  </main>
+  </div>
+
+  <script>
+    // 輪播：每 5 秒往後一張，到最後回到第一張。滑鼠移上去或用鍵盤選到時暫停；
+    // 使用者自己滑過、按過箭頭或點點之後就不再自動換；系統設定「減少動態」時不自動換。
+    // 卡片全部放得下（例如桌機上的三款遊戲）時，不顯示箭頭和點點，也不自動換。沒有 JS 時仍可以橫向滑動。
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.carousel').forEach(function (box, n) {
+        var track = box.querySelector('.track');
+        var cards = Array.prototype.slice.call(track.children);
+        var dotsBox = box.querySelector('.dots');
+        var prev = box.querySelector('.prev'), next = box.querySelector('.next');
+        var dots = [], stopped = false, paused = false, timer = null;
+
+        function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+        function maxLeft() { return track.scrollWidth - track.clientWidth; }
+        function index() { return Math.round(track.scrollLeft / step()); }
+        function pages() { return Math.round(maxLeft() / step()) + 1; }
+        function go(i) {
+          var last = pages() - 1;
+          if (i > last) i = 0;
+          if (i < 0) i = last;
+          track.scrollTo({ left: Math.min(i * step(), maxLeft()), behavior: reduce ? 'auto' : 'smooth' });
+        }
+        function refresh() {
+          var fits = maxLeft() <= 2;
+          box.classList.toggle('static', fits);
+          var count = fits ? 0 : pages();
+          if (dots.length !== count) {
+            dotsBox.innerHTML = ''; dots = [];
+            for (var i = 0; i < count; i++) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.setAttribute('aria-label', '第 ' + (i + 1) + ' 個');
+              b.addEventListener('click', (function (k) { return function () { stop(); go(k); }; })(i));
+              dotsBox.appendChild(b); dots.push(b);
+            }
+          }
+          var cur = index();
+          dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === cur)); });
+        }
+        function stop() { stopped = true; clearInterval(timer); }
+        function start() {
+          clearInterval(timer);
+          if (reduce || stopped) return;
+          timer = setInterval(function () {
+            if (paused || document.hidden || box.classList.contains('static')) return;
+            go(index() + 1);
+          }, 5000);
+        }
+
+        prev.addEventListener('click', function () { stop(); go(index() - 1); });
+        next.addEventListener('click', function () { stop(); go(index() + 1); });
+        ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
+        track.addEventListener('keydown', stop);
+        box.addEventListener('mouseenter', function () { paused = true; });
+        box.addEventListener('mouseleave', function () { paused = false; });
+        box.addEventListener('focusin', function () { paused = true; });
+        box.addEventListener('focusout', function () { paused = false; });
+        var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(refresh, 120); }, { passive: true });
+        window.addEventListener('resize', refresh);
+        refresh();
+        // 兩排錯開 2.5 秒，不會同時動
+        setTimeout(start, n * 2500);
+      });
+    })();
+  </script>
 </body>
 </html>
