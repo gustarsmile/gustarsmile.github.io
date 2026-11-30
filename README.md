@@ -16,6 +16,12 @@
 - **新增作品**：在對應那一排的 `<ul class="track">` 裡複製一個 `<li>`，改連結、封面、名字、一句說明；電子書的按鈕字是「開始閱讀」，遊戲是「開始玩」。
 - 舊版的背景圖 `assets/sapling.webp` 已經不用了，留著沒刪。
 
+## GA（2026-11-30 加上）
+
+`index.html` 載入 Google 代碼：評估 ID `G-H2291LX440`，是 OMILKYWAY.ORG 帳戶底下的 `gustarsmile.github.io` 資源（資源 ID 566239490）。它記首頁本身的瀏覽量；各作品的數據在各自的資源裡。
+
+點作品卡片時另外送一筆 `open_work` 事件：「連結文字」是作品名、「連結網址」是作品網址。這兩個是 GA 內建的維度，不必另外設定。看法：GA「報表 → 參與 → 事件」點 `open_work`，或在事件表格加上次要維度「連結文字」，就看得出首頁把人帶去哪個作品最多。新增作品不必改這段，作品名取自卡片上的 `.card-title`。
+
 DNS 在 Cloudflare：`edu` 是一筆 CNAME，指到 `gustarsmile.github.io`，設成「僅 DNS」（不要開 Proxy，GitHub 才發得出 HTTPS 憑證）。
 
 要還原成 `gustarsmile.github.io`：到這個 repo 的 Settings → Pages 把 Custom domain 清掉（或刪掉 `CNAME` 檔）即可。注意讀者存在瀏覽器裡的進度是跟著網域的，換網域會歸零。

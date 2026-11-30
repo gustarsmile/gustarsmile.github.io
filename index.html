@@ -12,6 +12,13 @@
   <meta property="og:image" content="https://edu.omilkyway.org/wenchang-yinzhi-wen/assets/og.png">
   <meta property="og:locale" content="zh_TW">
   <meta name="theme-color" content="#F4F2E3">
+  <!-- Google 代碼（GA4，帳戶 OMILKYWAY.ORG、資源 gustarsmile.github.io，2026-11-30 建立）：照 GA 後台給的寫法原樣貼上 -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-H2291LX440"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,6 +207,24 @@
         // 兩排錯開 2.5 秒，不會同時動
         setTimeout(start, n * 2500);
       });
+    })();
+
+    // GA：點了哪一張卡片，就送一筆 open_work 事件，看得出首頁把人帶去哪個作品最多。
+    // 「連結文字」放作品名、「連結網址」放作品網址：這兩個是 GA 內建的維度，不必另外設定自訂維度。
+    // 用滑鼠中鍵開新分頁也算。不必攔下換頁等它：GA 在離開網頁時會把還沒送的事件送出去（2026-11-30 實測）。
+    // 沒有 Google 代碼（被擋廣告的外掛擋掉）就什麼都不做；GA 出錯也不能擋住換頁。
+    (function () {
+      function track(e) {
+        if (e.type === 'auxclick' && e.button !== 1) return;
+        var card = e.target.closest && e.target.closest('a.card');
+        if (!card || typeof window.gtag !== 'function') return;
+        try {
+          var title = card.querySelector('.card-title');
+          window.gtag('event', 'open_work', { link_text: title ? title.textContent : '', link_url: card.href });
+        } catch (err) { /* 不影響換頁 */ }
+      }
+      document.addEventListener('click', track);
+      document.addEventListener('auxclick', track);
     })();
   </script>
 </body>
