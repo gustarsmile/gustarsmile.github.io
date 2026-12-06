@@ -138,12 +138,33 @@
         </ul>
         <div class="dots" aria-label="切換遊戲"></div>
       </section>
+
+      <!-- 經典影片（2026-12-06 加上，先隱藏）：連到家裡 NAS 上的 Emby（video.omilkyway.org），點「蔬米小朋友」頭像免密碼就能看。
+           書的主人要先去信詢問影片能不能公開放在網路上，所以這一排先加 hidden 藏起來。
+           要打開：把下面 <section> 的 hidden 拿掉。要先看看樣子：網址後面加 ?preview=videos（例如 https://edu.omilkyway.org/?preview=videos）。 -->
+      <section class="carousel" id="sec-videos" aria-labelledby="h-videos" hidden>
+        <div class="sec-head">
+          <h2 id="h-videos">經典影片</h2>
+          <div class="arrows"><button type="button" class="prev" aria-label="上一個">‹</button><button type="button" class="next" aria-label="下一個">›</button></div>
+        </div>
+        <ul class="track">
+          <li><a class="card" href="https://video.omilkyway.org/"><img src="assets/covers/video.webp" alt="" width="720" height="378" loading="lazy"><span class="card-body"><span class="card-title">蔬米經典影片</span><span class="card-desc">結緣的佛教經典影片，點「蔬米小朋友」頭像就能看，免註冊</span><span class="cta">開始觀看</span></span></a></li>
+        </ul>
+        <div class="dots" aria-label="切換影片"></div>
+      </section>
     </main>
 
     <footer>更多文章與介紹：<a href="https://omilkyway.org/">omilkyway.org</a><br>發現錯誤，或有建議？<a href="https://support.omilkyway.org/frm/zL9XvRKy4Zbcynvq" target="_blank" rel="noopener">回饋與勘誤</a></footer>
   </div>
 
   <script>
+    // 隱藏中的「經典影片」那一排：網址帶 ?preview=videos 時顯示出來，方便先看樣子。要在輪播初始化之前做。
+    (function () {
+      if (!/[?&]preview=videos(&|$)/.test(location.search)) return;
+      var s = document.getElementById('sec-videos');
+      if (s) s.hidden = false;
+    })();
+
     // 輪播：每 5 秒往後一張，到最後回到第一張。滑鼠移上去或用鍵盤選到時暫停；
     // 使用者自己滑過、按過箭頭或點點之後就不再自動換；系統設定「減少動態」時不自動換。
     // 卡片全部放得下（例如桌機上的三款遊戲）時，不顯示箭頭和點點，也不自動換。沒有 JS 時仍可以橫向滑動。

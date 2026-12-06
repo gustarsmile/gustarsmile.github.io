@@ -16,6 +16,15 @@
 - **新增作品**：在對應那一排的 `<ul class="track">` 裡複製一個 `<li>`，改連結、封面、名字、一句說明；電子書的按鈕字是「開始閱讀」，遊戲是「開始玩」。
 - 舊版的背景圖 `assets/sapling.webp` 已經不用了，留著沒刪。
 
+## 經典影片（2026-12-06 加上，先隱藏）
+
+最下面一排「經典影片」，只有一張卡片「蔬米經典影片」，連到 `https://video.omilkyway.org/`。那是書的主人家裡 NAS 上的 Emby，放的是結緣 USB 裡的佛教經典影片，點「蔬米小朋友」頭像不用密碼就能看。
+
+- **目前藏著**：`<section id="sec-videos" … hidden>`。書的主人要先去信詢問影片能不能公開放在網路上。問好了要打開，把那個 `hidden` 拿掉、push 即可。
+- **先看樣子**：網址加 `?preview=videos`（`https://edu.omilkyway.org/?preview=videos`），這一排就會出現；只是顯示出來，不改任何東西。
+- 封面 `assets/covers/video.webp`：gpt-image-2 畫的插圖（三個小朋友在客廳看電視裡的小沙彌說故事），1536×1024 原圖從上往下第 110 像素起裁成 1200:630，再縮成 720 寬 WebP（品質 78）。原圖存在書的主人的雲端資料夾「WP 搬遷計畫/經典影片」。
+- 點卡片一樣會送 `open_work`（作品名「蔬米經典影片」）。
+
 ## GA（2026-11-30 加上）
 
 `index.html` 載入 Google 代碼：評估 ID `G-H2291LX440`，是 OMILKYWAY.ORG 帳戶底下的 `gustarsmile.github.io` 資源（資源 ID 566239490）。它記首頁本身的瀏覽量；各作品的數據在各自的資源裡。
